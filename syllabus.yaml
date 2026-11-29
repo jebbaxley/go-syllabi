@@ -1,83 +1,158 @@
 track: go-senior
+version: 2
 level_from: beginner
 level_to: senior
 duration_weeks: 26
 weekly_hours: 6
-spine: "The Go Programming Language (Donovan, Kernighan); Effective Go; 100 Go Mistakes (Harsanyi)"
+spine: [tgpl, go-100-mistakes]
 exit_criteria:
   - Ship a production-grade Go service and a Kubernetes controller with tests, metrics, graceful shutdown
   - Solve medium interview problems in Go in 30 minutes
   - Profile and fix a real performance regression
+
+books:
+  - id: tgpl
+    title: "The Go Programming Language"
+    authors: ["Alan A. A. Donovan", "Brian W. Kernighan"]
+    edition: 1
+    year: 2015
+    publisher: "Addison-Wesley"
+    isbn13: "9780134190440"
+    free_url: null
+    verified: true
+  - id: go-100-mistakes
+    title: "100 Go Mistakes and How to Avoid Them"
+    authors: ["Teiva Harsanyi"]
+    edition: 1
+    year: 2022
+    publisher: "Manning"
+    isbn13: "9781617299599"
+    free_url: null
+    verified: true
+
+resources:
+  - {id: go-tour, type: site, title: "A Tour of Go", authors: ["The Go Authors"], url: "https://go.dev/tour/", verified: false}
+  - {id: effective-go, type: docs, title: "Effective Go", authors: ["The Go Authors"], url: "https://go.dev/doc/effective_go", verified: false}
+  - {id: go-fuzzing, type: docs, title: "Go Fuzzing", authors: ["The Go Authors"], url: "https://go.dev/doc/security/fuzz/", verified: false}
+  - {id: go-diagnostics, type: docs, title: "Diagnostics", authors: ["The Go Authors"], url: "https://go.dev/doc/diagnostics", verified: false}
+  - {id: grpc-go, type: docs, title: "gRPC Go quickstart and basics", authors: ["gRPC"], url: "https://grpc.io/docs/languages/go/", verified: false}
+  - {id: prom-go-guide, type: docs, title: "Instrumenting a Go application", authors: ["Prometheus"], url: "https://prometheus.io/docs/guides/go-application/", verified: false}
+  - {id: otel-go, type: docs, title: "OpenTelemetry for Go", authors: ["OpenTelemetry"], url: "https://opentelemetry.io/docs/languages/go/", verified: false}
+  - {id: kubebuilder-book, type: docs, title: "The Kubebuilder Book", authors: ["Kubernetes SIGs"], url: "https://book.kubebuilder.io/", verified: false}
+  - {id: client-go, type: repo, title: "client-go", authors: ["Kubernetes"], url: "https://github.com/kubernetes/client-go", verified: false}
+
+# Chapter numbers given only where checked against the book's table of contents.
+# 100 Go Mistakes: 2 Code and project organization, 3 Data types, 4 Control structures, 5 Strings, 6 Functions and methods,
+#   7 Error management, 8 Concurrency: Foundations, 9 Concurrency: Practice, 10 The standard library, 11 Testing, 12 Optimizations
 modules:
   - id: G01
     title: Language basics and tooling
     weeks: 3
     outcomes: [Use modules, fmt, vet, staticcheck, Write idiomatic code with slices, maps, structs]
+    read:
+      - {ref: go-tour, topics: ["all"]}
+      - {ref: tgpl, topics: ["Tutorial", "Program Structure", "Basic Data Types", "Composite Types"]}
+      - {ref: effective-go, topics: ["formatting", "naming"]}
     labs:
       - {id: G01-1, task: "CLI word-count and log-grep tools with tests", requires: host}
     deliverable: "two small CLIs"
+    status: todo
   - id: G02
     title: Types, interfaces, errors
     weeks: 3
     outcomes: [Design small interfaces, Wrap and inspect errors, Understand value vs pointer semantics]
+    read:
+      - {ref: tgpl, topics: ["Functions", "Methods", "Interfaces"]}
+      - {ref: go-100-mistakes, chapters: [6, 7]}
     labs:
       - {id: G02-1, task: "Refactor a provided concrete-type codebase onto interfaces with fakes", requires: host}
     deliverable: "storage abstraction with in-memory and file backends"
+    status: todo
   - id: G03
     title: Concurrency
     weeks: 4
     outcomes: [Use goroutines, channels, sync, context, errgroup correctly, Avoid leaks and races]
+    read:
+      - {ref: tgpl, topics: ["Goroutines and Channels", "Concurrency with Shared Variables"]}
+      - {ref: go-100-mistakes, chapters: [8, 9]}
     labs:
       - {id: G03-1, task: "Worker pool with cancellation and bounded concurrency", requires: host}
       - {id: G03-2, task: "Find and fix 5 seeded races with -race", requires: host}
     deliverable: "rate limiter and pipeline library"
+    status: todo
   - id: G04
     title: Testing and quality
     weeks: 2
     outcomes: [Table tests, fuzzing, benchmarks, golden files, CI with lint and race]
+    read:
+      - {ref: tgpl, chapters: [11]}
+      - {ref: go-100-mistakes, chapters: [11]}
+      - {ref: go-fuzzing, topics: ["tutorial"]}
     labs:
       - {id: G04-1, task: "Fuzz a parser until it finds a bug", requires: host}
     deliverable: "GitHub Actions pipeline"
+    status: todo
   - id: G05
     title: Performance and profiling
     weeks: 2
     outcomes: [Use pprof, trace, benchstat, Reason about allocation and escape analysis]
+    read:
+      - {ref: go-100-mistakes, chapters: [12]}
+      - {ref: go-diagnostics, topics: ["profiling", "tracing"]}
     labs:
       - {id: G05-1, task: "Cut allocations in a seeded slow service by 5x with evidence", requires: host}
     deliverable: "before/after profile write-up"
+    status: todo
   - id: G06
     title: Services and networking
     weeks: 3
     outcomes: [Build HTTP and gRPC services, Implement timeouts, retries, graceful shutdown]
+    read:
+      - {ref: go-100-mistakes, chapters: [10]}
+      - {ref: grpc-go, topics: ["basics tutorial"]}
     labs:
       - {id: G06-1, task: "Key-value service with gRPC API, health checks, shutdown tests", requires: host}
     deliverable: "kv-service"
+    status: todo
   - id: G07
     title: Observability
     weeks: 2
     outcomes: [Structured logging with slog, Prometheus metrics, OpenTelemetry traces]
+    read:
+      - {ref: prom-go-guide, topics: ["all"]}
+      - {ref: otel-go, topics: ["getting started"]}
     labs:
       - {id: G07-1, task: "Instrument kv-service and view in Grafana", requires: kind}
     deliverable: "dashboards as code"
+    status: todo
   - id: G08
     title: Kubernetes client-go and controllers
     weeks: 4
     outcomes: [Use client-go and controller-runtime, Write a reconciler with finalizers and status]
+    read:
+      - {ref: kubebuilder-book, topics: ["quick start", "cronjob tutorial"]}
+      - {ref: client-go, topics: ["examples"]}
     labs:
       - {id: G08-1, task: "Operator that reconciles a custom resource into a Deployment", requires: kind}
       - {id: G08-2, task: "Add leader election and envtest tests", requires: kind}
     deliverable: "operator repo"
+    status: todo
   - id: G09
     title: Interview patterns in Go
     weeks: 2
     outcomes: [Arrays, hashing, graphs, heaps, intervals, concurrency problems, Talk while coding]
+    read:
+      - {ref: go-100-mistakes, chapters: [2, 3, 4]}
     labs:
       - {id: G09-1, task: "30 timed problems, logged with approach and complexity", requires: host}
     deliverable: "problems log"
+    status: todo
   - id: G10
     title: Capstone
     weeks: 1
     outcomes: [Combine skills in one project]
+    read: []
     labs:
       - {id: G10-1, task: "Build the verifier runner for the killer.sh-style lab repo", requires: kind}
     deliverable: "lab-runner CLI"
+    status: todo
