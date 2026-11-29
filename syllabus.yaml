@@ -1,0 +1,83 @@
+track: go-senior
+level_from: beginner
+level_to: senior
+duration_weeks: 26
+weekly_hours: 6
+spine: "The Go Programming Language (Donovan, Kernighan); Effective Go; 100 Go Mistakes (Harsanyi)"
+exit_criteria:
+  - Ship a production-grade Go service and a Kubernetes controller with tests, metrics, graceful shutdown
+  - Solve medium interview problems in Go in 30 minutes
+  - Profile and fix a real performance regression
+modules:
+  - id: G01
+    title: Language basics and tooling
+    weeks: 3
+    outcomes: [Use modules, fmt, vet, staticcheck, Write idiomatic code with slices, maps, structs]
+    labs:
+      - {id: G01-1, task: "CLI word-count and log-grep tools with tests", requires: host}
+    deliverable: "two small CLIs"
+  - id: G02
+    title: Types, interfaces, errors
+    weeks: 3
+    outcomes: [Design small interfaces, Wrap and inspect errors, Understand value vs pointer semantics]
+    labs:
+      - {id: G02-1, task: "Refactor a provided concrete-type codebase onto interfaces with fakes", requires: host}
+    deliverable: "storage abstraction with in-memory and file backends"
+  - id: G03
+    title: Concurrency
+    weeks: 4
+    outcomes: [Use goroutines, channels, sync, context, errgroup correctly, Avoid leaks and races]
+    labs:
+      - {id: G03-1, task: "Worker pool with cancellation and bounded concurrency", requires: host}
+      - {id: G03-2, task: "Find and fix 5 seeded races with -race", requires: host}
+    deliverable: "rate limiter and pipeline library"
+  - id: G04
+    title: Testing and quality
+    weeks: 2
+    outcomes: [Table tests, fuzzing, benchmarks, golden files, CI with lint and race]
+    labs:
+      - {id: G04-1, task: "Fuzz a parser until it finds a bug", requires: host}
+    deliverable: "GitHub Actions pipeline"
+  - id: G05
+    title: Performance and profiling
+    weeks: 2
+    outcomes: [Use pprof, trace, benchstat, Reason about allocation and escape analysis]
+    labs:
+      - {id: G05-1, task: "Cut allocations in a seeded slow service by 5x with evidence", requires: host}
+    deliverable: "before/after profile write-up"
+  - id: G06
+    title: Services and networking
+    weeks: 3
+    outcomes: [Build HTTP and gRPC services, Implement timeouts, retries, graceful shutdown]
+    labs:
+      - {id: G06-1, task: "Key-value service with gRPC API, health checks, shutdown tests", requires: host}
+    deliverable: "kv-service"
+  - id: G07
+    title: Observability
+    weeks: 2
+    outcomes: [Structured logging with slog, Prometheus metrics, OpenTelemetry traces]
+    labs:
+      - {id: G07-1, task: "Instrument kv-service and view in Grafana", requires: kind}
+    deliverable: "dashboards as code"
+  - id: G08
+    title: Kubernetes client-go and controllers
+    weeks: 4
+    outcomes: [Use client-go and controller-runtime, Write a reconciler with finalizers and status]
+    labs:
+      - {id: G08-1, task: "Operator that reconciles a custom resource into a Deployment", requires: kind}
+      - {id: G08-2, task: "Add leader election and envtest tests", requires: kind}
+    deliverable: "operator repo"
+  - id: G09
+    title: Interview patterns in Go
+    weeks: 2
+    outcomes: [Arrays, hashing, graphs, heaps, intervals, concurrency problems, Talk while coding]
+    labs:
+      - {id: G09-1, task: "30 timed problems, logged with approach and complexity", requires: host}
+    deliverable: "problems log"
+  - id: G10
+    title: Capstone
+    weeks: 1
+    outcomes: [Combine skills in one project]
+    labs:
+      - {id: G10-1, task: "Build the verifier runner for the killer.sh-style lab repo", requires: kind}
+    deliverable: "lab-runner CLI"
